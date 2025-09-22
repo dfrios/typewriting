@@ -1,0 +1,145 @@
+@font-face {
+  font-family: 'alan_sans-bold';
+  src: url('fonts/AlanSans-Bold.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'roboto-regular';
+  src: url('fonts/Roboto-Regular.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'roboto-bold';
+  src: url('fonts/Roboto-Bold.ttf') format('truetype');
+}
+
+
+@import "tailwindcss";
+
+@theme {
+  --font-*: initial;
+  --font-title: "alan_sans-bold", "sans-serif";
+  --font-regular: "roboto-regular", "sans-serif";
+  --font-bold: "roboto-bold", "sans-serif";
+
+  --text-*: initial;
+  --text-sm: 0.9rem;
+  --text-sm--line-height: 1rem;
+  --text-base: 1.125rem;
+  --text-base--line-height: 1.5rem;
+  --text-md: 1.35rem;
+  --text-md--line-height: 1.5rem;
+  --text-lg: 1.5rem;
+  --text-lg--line-height: 1.75rem;
+  --text-xl: 2rem;
+  --text-xl--line-height: 2.25rem;
+}
+
+
+@plugin "daisyui";
+
+@plugin "daisyui/theme" {
+  name: "my-theme-light";
+  default: true;
+  prefersdark: false;
+  color-scheme: "light";
+  --color-base-100: oklch(98% 0.005 240);
+  --color-base-200: oklch(23.26% 0.014 253.1);
+  --color-base-300: oklch(21.15% 0.012 254.09);
+  --color-base-content: oklch(36% 0.1554 243);
+  --color-primary: oklch(40% 0.1 270);
+  --color-primary-content: oklch(96% 0.018 272.314);
+  --color-secondary: oklch(65% 0.241 354.308);
+  --color-secondary-content: oklch(94% 0.028 342.258);
+  --color-accent: oklch(77% 0.152 181.912);
+  --color-accent-content: oklch(38% 0.063 188.416);
+  --color-neutral: oklch(14% 0.005 285.823);
+  --color-neutral-content: oklch(92% 0.004 286.32);
+  --color-info: oklch(74% 0.16 232.661);
+  --color-info-content: oklch(29% 0.066 243.157);
+  --color-success: oklch(76% 0.177 163.223);
+  --color-success-content: oklch(37% 0.077 168.94);
+  --color-warning: oklch(82% 0.189 84.429);
+  --color-warning-content: oklch(41% 0.112 45.904);
+  --color-error: oklch(71% 0.194 13.428);
+  --color-error-content: oklch(27% 0.105 12.094);
+  --radius-selector: 0.5rem;
+  --radius-field: 0.25rem;
+  --radius-box: 0.5rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 1;
+  --noise: 0;
+
+  --my-shadow: 0 0 6px oklch(70% 0.039 39.93);
+}
+
+@plugin "daisyui/theme" {
+  name: "my-theme-dark";
+  default: false;
+  prefersdark: true;
+  color-scheme: "dark";
+  --color-base-100: oklch(98% 0.005 240);
+  --color-base-200: oklch(23.26% 0.014 253.1);
+  --color-base-300: oklch(21.15% 0.012 254.09);
+  --color-base-content: oklch(97.807% 0.029 256.847);
+  --color-primary: oklch(40% 0.1 270);
+  --color-primary-content: oklch(96% 0.018 272.314);
+  --color-secondary: oklch(65% 0.241 354.308);
+  --color-secondary-content: oklch(94% 0.028 342.258);
+  --color-accent: oklch(77% 0.152 181.912);
+  --color-accent-content: oklch(38% 0.063 188.416);
+  --color-neutral: oklch(14% 0.005 285.823);
+  --color-neutral-content: oklch(92% 0.004 286.32);
+  --color-info: oklch(74% 0.16 232.661);
+  --color-info-content: oklch(29% 0.066 243.157);
+  --color-success: oklch(76% 0.177 163.223);
+  --color-success-content: oklch(37% 0.077 168.94);
+  --color-warning: oklch(82% 0.189 84.429);
+  --color-warning-content: oklch(41% 0.112 45.904);
+  --color-error: oklch(71% 0.194 13.428);
+  --color-error-content: oklch(27% 0.105 12.094);
+  --radius-selector: 0.5rem;
+  --radius-field: 0.25rem;
+  --radius-box: 0.5rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 1;
+  --noise: 0;
+
+  --my-shadow: 0 0 6px oklch(70% 0.039 39.93);
+}
+
+
+@layer components {
+
+  .box-container {
+    @apply
+      max-w-[85%]
+      mx-auto
+      md:max-w-[85%]
+      md:mx-auto
+      lg:w-[80%]
+      lg:max-w-[1100px]
+      lg:mx-auto
+  }
+}
+
+@source "../components/";
+
+
+.box-shadow {
+  filter: drop-shadow(0 0 0.25rem #afaead);
+}
+
+/* Remove input number arrows */
+/* Chrome, Safari, Edge, Opera */
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+/* Firefox */
+input[type=number] {
+  -moz-appearance: textfield;
+}
