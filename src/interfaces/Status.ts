@@ -1,6 +1,6 @@
-export type StatusValue = "RUNNING" | "STOPPED";
+export type StatusValues = "RUNNING" | "STOPPED";
 
 export interface Status {
-  status: StatusValue;
-  setStatus: (status: StatusValue) => void;
+  status: StatusValues;
+  setStatus: (status: StatusValues) => void;
 }
