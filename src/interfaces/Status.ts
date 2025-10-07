@@ -1,6 +1,11 @@
-export type StatusValues = "RUNNING" | "STOPPED";
+export type tStatusValues = "RUNNING" | "STOPPED";
 
 export interface Status {
-  status: StatusValues;
-  setStatus: (status: StatusValues) => void;
+  status: tStatusValues;
+  setStatus: (status: tStatusValues) => void;
+}
+
+export const StatusValues = {
+  'STOPPED': 'STOPPED',
+  'RUNNING': 'RUNNING',
 }

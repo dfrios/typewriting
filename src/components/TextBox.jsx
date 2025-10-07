@@ -1,5 +1,6 @@
 import { useContext } from 'react';
 import StatusContext from '@store/StatusContext';
+import { StatusValues } from '@interfaces/Status';
 
 
 const TextBox = () => {
@@ -7,8 +8,8 @@ const TextBox = () => {
   const { status, setStatus } = useContext(StatusContext);
 
   const start = () => {
-    if (status !== 'RUNNING')
-      setStatus('RUNNING');
+    if (status !== StatusValues.RUNNING)
+      setStatus(StatusValues.RUNNING);
   }
 
   return (

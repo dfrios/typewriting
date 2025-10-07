@@ -1,14 +1,14 @@
 import type { ReactNode } from "react";
-import type { StatusValues } from "@interfaces/Status";
+import { StatusValues } from "@interfaces/Status";
 import { useState } from "react";
 import StatusContext from "@store/StatusContext";
 
 
 const StatusContextProvider = ({ children } : { children: ReactNode }) => {
 
-  const [status, setState] = useState<StatusValues>('STOPPED');
+  const [status, setState] = useState<keyof typeof StatusValues>('STOPPED');
 
-  const changeStatus = (newStatus: StatusValues) => {
+  const changeStatus = (newStatus: keyof typeof StatusValues) => {
     console.info('New status', newStatus);
     setState(newStatus);
   }

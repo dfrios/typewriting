@@ -1,4 +1,5 @@
 import { useContext } from 'react';
+import { StatusValues } from '@interfaces/Status';
 import StatusContext from '@store/StatusContext';
 import Button from '@UI/Button';
 
@@ -8,8 +9,8 @@ const ActionButtons = () => {
   const { status, setStatus } = useContext(StatusContext);
 
   const stop = () => {
-    if (status !== 'STOPPED')
-      setStatus('STOPPED');
+    if (status !== StatusValues.STOPPED)
+      setStatus(StatusValues.STOPPED);
   }
 
   return (
